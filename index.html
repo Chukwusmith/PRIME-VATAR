@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME VATAR</title>
+<style>
+:root{--red:#bd2438;--purple:#542080;--gold:#d5ad45;--white:#fff;--panel:#24172f;--field:#34253f;--muted:#c7bdcf}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#210f2d,#421c59 55%,#7d1d36);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+.brand{text-align:center;padding:30px 16px 18px}
+.logo{font-size:48px;color:var(--gold);line-height:1}
+.brand h1{margin:8px 0 4px;color:var(--gold);letter-spacing:2px;font-size:27px}
+.brand p{margin:4px;color:#f4e9ff}
+.brand .by{font-weight:bold;letter-spacing:1px}
+.wrap{width:min(100% - 24px,560px);margin:12px auto 40px}
+.panel{background:rgba(25,17,34,.94);border:1px solid rgba(213,173,69,.55);border-radius:25px;padding:18px;box-shadow:0 15px 40px #10081780}
+.tabs{display:flex;background:#35263f;padding:5px;border-radius:40px;margin-bottom:26px}
+.tabs button{width:50%;border:0;border-radius:35px;padding:14px 8px;background:transparent;color:#d8cddd;font-size:16px;font-weight:bold}
+.tabs button.active{background:linear-gradient(100deg,var(--red),var(--purple));color:white}
+h2{font-size:22px;color:var(--gold);margin:0 0 20px}
+.field{margin:16px 0}
+label{display:block;font-weight:bold;margin-bottom:8px;color:#eee}
+input,select{width:100%;border:1px solid transparent;border-radius:35px;background:var(--field);color:white;padding:16px;font-size:16px;outline:none}
+input::placeholder{color:#b8adbf}
+input:focus,select:focus{border-color:var(--gold)}
+.hint{font-size:13px;color:var(--muted);line-height:1.45;margin:7px 2px 0}
+.dob{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:8px}
+.dob select{min-width:0;padding:15px 8px}
+.checkrow{display:flex;align-items:flex-start;gap:10px;background:#35263f;border-radius:22px;padding:14px;margin:18px 0;color:#eee;line-height:1.5;font-size:14px}
+.checkrow input{width:18px;height:18px;margin:2px 0;flex:none;accent-color:var(--gold)}
+a{color:#8dc4ff}
+.primary{width:100%;border:0;border-radius:40px;padding:17px;background:linear-gradient(100deg,#a91f38,#64248b);color:white;font-weight:bold;font-size:17px;margin-top:10px}
+.secondary{background:#3a2b45}
+.note{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+#message{color:#ffe09a;white-space:pre-wrap}
+.dashcard{background:#30203c;border:1px solid #a77b39;border-radius:18px;padding:17px;margin:15px 0}
+.dashcard h2{margin-bottom:10px}
+@media(max-width:390px){.panel{padding:14px}.dob{gap:5px}.dob select{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="brand">
+<div class="logo">♛ PV</div>
+<h1>PRIME VATAR</h1>
+<p class="by">BY CHUKWU SMITH</p>
+<p>POWERED BY SMITH PRIME GROUP</p>
+</header>
+<main class="wrap">
+<section class="panel" id="authPanel">
+<div class="tabs">
+<button id="signupTab" class="active" type="button" onclick="showTab('signup')">Create account</button>
+<button id="loginTab" type="button" onclick="showTab('login')">Log in</button>
+</div>
+<form id="signupForm">
+<div class="field"><label for="fullName">Your name</label><input id="fullName" autocomplete="name" placeholder="e.g. Chukwu Smith" required></div>
+<div class="field"><label for="gameUsername">Lagos Life username</label><input id="gameUsername" placeholder="@your_lagos_life_name" required><p class="hint">This is your Sim's name in Lagos Life.</p></div>
+<div class="field"><label for="siteUsername">PRIME VATAR username</label><input id="siteUsername" placeholder="Choose your website username" required><p class="hint">This is your separate username for PRIME VATAR.</p></div>
+<div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password (8+ characters)" required><p class="hint">Use a strong password that you do not share with anyone.</p></div>
+<div class="field"><label for="signupEmail">Email</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@email.com" required><p class="hint">Use an email address you can access for account recovery.</p></div>
+<div class="field"><label>Date of birth</label><div class="dob">
+<select id="birthDay" required><option value="">Day</option></select>
+<select id="birthMonth" required><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+<select id="birthYear" required><option value="">Year</option></select>
+</div></div>
+<label class="checkrow"><input id="agree" type="checkbox" required><span>I agree to the <a href="#" onclick="alert('The Rules & Regulations will be available in the website menu.');return false;">Terms & Rules</a>, <a href="#" onclick="alert('The Privacy Policy will be available in the website menu.');return false;">Privacy Policy</a> and community guidelines.</span></label>
+<button class="primary" type="submit">Create account</button>
+<p class="note">Welcome to PRIME VATAR.</p>
+</form>
+<form id="loginForm" class="hidden">
+<div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@email.com" required></div>
+<div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+<p style="display:flex;justify-content:space-between;gap:10px"><a href="#" id="forgotPassword">Forgot password?</a><a href="#" onclick="alert('Please check your email and contact PRIME SUPPORT if you still cannot sign in.');return false;">Can't get in?</a></p>
+<p class="hint">Never share your password or PIN with anyone.</p>
+<button class="primary" type="submit">Log in</button>
+<p class="note">Welcome back to Lagos.</p>
+</form>
+<p id="message" class="note" role="status"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="dashcard"><h2>Welcome to PRIME VATAR</h2><p id="welcome"></p><a class="primary" style="display:block;text-align:center;text-decoration:none" href="https://vatarverse.com/" target="_blank" rel="noopener">ENTER GAME</a></div>
+<div class="dashcard"><h2>🎁 SUNDAY PRIME PROMO</h2><p>Every Sunday at 8:00 PM Nigeria time (WAT).</p><p><strong>The first 10 eligible players can receive 1 billion Lagos Life game cash each.</strong></p><p class="hint">A fresh code is created for each Sunday and expires after that Sunday's promotion.</p><input id="promoCode" placeholder="Enter Sunday's promo code"><button class="primary" id="claimPromo">CLAIM PROMO</button><p id="promoMessage" class="hint"></p></div>
+<div class="dashcard"><h2>PRIME VATAR SERVICES</h2><p>House Decoration · Apply for Decorator · Hire Decorators · PRIME SENDER</p><p>Buy Game Cash · Airtime · Mobile Data · PRIME SUPPORT</p><p>PRIME REWARDS · Notifications · Security Alerts · Transaction History</p><p>Sell Lagos Life Game Cash — <strong>Coming Soon</strong></p></div>
+<button class="primary secondary" id="logoutButton">Log out</button>
+</section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+const firebaseConfig={
+apiKey:"PASTE_YOUR_API_KEY",
+authDomain:"PASTE_YOUR_AUTH_DOMAIN",
+projectId:"prime-vatar",
+storageBucket:"PASTE_YOUR_STORAGE_BUCKET",
+messagingSenderId:"PASTE_YOUR_MESSAGING_SENDER_ID",
+appId:"PASTE_YOUR_APP_ID"
+};
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const functions=getFunctions(app);
+const $=id=>document.getElementById(id);
+for(let d=1;d<=31;d++)$("birthDay").insertAdjacentHTML("beforeend",'<option value="'+d+'">'+d+'</option>');
+const thisYear=new Date().getFullYear();
+for(let y=thisYear;y>=1900;y--)$("birthYear").insertAdjacentHTML("beforeend",'<option value="'+y+'">'+y+'</option>');
+window.showTab=tab=>{
+$("signupForm").classList.toggle("hidden",tab!=="signup");
+$("loginForm").classList.toggle("hidden",tab!=="login");
+$("signupTab").classList.toggle("active",tab==="signup");
+$("loginTab").classList.toggle("active",tab==="login");
+$("message").textContent="";
+};
+$("signupForm").addEventListener("submit",async e=>{
+e.preventDefault();$("message").textContent="Creating your account...";
+try{
+const email=$("signupEmail").value.trim().toLowerCase();
+const credential=await createUserWithEmailAndPassword(auth,email,$("signupPassword").value);
+await setDoc(doc(db,"users",credential.user.uid),{
+fullName:$("fullName").value.trim(),
+gameUsername:$("gameUsername").value.trim(),
+siteUsername:$("siteUsername").value.trim().toLowerCase(),
+email,
+dateOfBirth:$("birthYear").value+"-"+$("birthMonth").value+"-"+$("birthDay").value,
+policyAccepted:true,policyAcceptedAt:serverTimestamp(),createdAt:serverTimestamp()
+});
+$("message").textContent="Account created successfully.";
+}catch(error){$("message").textContent=error.message;}
+});
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();$("message").textContent="Logging in...";
+try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}
+catch(error){$("message").textContent=error.message;}
+});
+$("forgotPassword").addEventListener("click",async e=>{
+e.preventDefault();const email=$("loginEmail").value.trim();
+if(!email){$("message").textContent="Enter your email address first.";return;}
+try{await sendPasswordResetEmail(auth,email);$("message").textContent="Password reset email sent. Check your inbox.";}
+catch(error){$("message").textContent=error.message;}
+});
+$("logoutButton").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{
+if(!user){$("authPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");return;}
+try{
+const profile=await getDoc(doc(db,"users",user.uid));
+if(!profile.exists())throw new Error("Your account profile could not be found.");
+$("welcome").textContent="Hello, "+(profile.data().fullName||"player")+"!";
+$("authPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");
+}catch(error){$("message").textContent=error.message;}
+});
+$("claimPromo").addEventListener("click",async()=>{
+const code=$("promoCode").value.trim();
+if(!code){$("promoMessage").textContent="Enter the Sunday promo code.";return;}
+$("promoMessage").textContent="Checking promo code...";
+try{
+const claim=httpsCallable(functions,"claimSundayPromo");
+const result=await claim({code});
+$("promoMessage").textContent=result.data.message||"Claim recorded.";
+}catch(error){$("promoMessage").textContent="Promo claims are not active yet. Secure server setup is still required.";}
+});
+</script>
+</body>
+</html>
