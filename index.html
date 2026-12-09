@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,8 +9,7 @@
 :root{--red:#bd2438;--purple:#542080;--gold:#d5ad45;--white:#fff;--panel:#24172f;--field:#34253f;--muted:#c7bdcf}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(145deg,#210f2d,#421c59 55%,#7d1d36);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
-.brand{text-align:center;padding:30px 16px 18px}
-.logo{font-size:48px;color:var(--gold);line-height:1}
+.brand{text-align:center;padding:24px 16px 12px}
 .brand h1{margin:8px 0 4px;color:var(--gold);letter-spacing:2px;font-size:27px}
 .brand p{margin:4px;color:#f4e9ff}
 .brand .by{font-weight:bold;letter-spacing:1px}
@@ -30,31 +30,38 @@ input:focus,select:focus{border-color:var(--gold)}
 .checkrow{display:flex;align-items:flex-start;gap:10px;background:#35263f;border-radius:22px;padding:14px;margin:18px 0;color:#eee;line-height:1.5;font-size:14px}
 .checkrow input{width:18px;height:18px;margin:2px 0;flex:none;accent-color:var(--gold)}
 a{color:#8dc4ff}
-.primary{width:100%;border:0;border-radius:40px;padding:17px;background:linear-gradient(100deg,#a91f38,#64248b);color:white;font-weight:bold;font-size:17px;margin-top:10px}
+.primary{width:100%;border:0;border-radius:40px;padding:17px;background:linear-gradient(100deg,#a91f38,#64248b);color:white;font-weight:bold;font-size:17px;margin-top:10px;cursor:pointer}
 .secondary{background:#3a2b45}
 .note{text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
 .hidden{display:none!important}
 #message{color:#ffe09a;white-space:pre-wrap}
 .dashcard{background:#30203c;border:1px solid #a77b39;border-radius:18px;padding:17px;margin:15px 0}
 .dashcard h2{margin-bottom:10px}
+.cover{width:100%;max-width:740px;margin:0 auto;position:relative;line-height:0}
+.cover img{display:block;width:100%;height:auto}
+#joinButton{position:absolute;left:19%;top:69.5%;width:62%;height:10%;border:0;border-radius:60px;background:transparent;cursor:pointer}
+#joinButton:focus-visible{outline:3px solid white;outline-offset:3px}
 @media(max-width:390px){.panel{padding:14px}.dob{gap:5px}.dob select{font-size:14px}}
 </style>
 </head>
 <body>
-<header class="brand">
-<div class="logo">♛ PV</div>
+<section id="cover" class="cover" aria-label="PRIME VATAR welcome cover">
+<img src="prime-vatar-cover.png" alt="PRIME VATAR — Join Now and Earn">
+<button id="joinButton" type="button" aria-label="Join now and earn"></button>
+</section>
+<header class="brand hidden" id="brandHeader">
 <h1>PRIME VATAR</h1>
 <p class="by">BY CHUKWU SMITH</p>
 <p>POWERED BY SMITH PRIME GROUP</p>
 </header>
 <main class="wrap">
-<section class="panel" id="authPanel">
+<section class="panel hidden" id="authPanel">
 <div class="tabs">
 <button id="signupTab" class="active" type="button" onclick="showTab('signup')">Create account</button>
 <button id="loginTab" type="button" onclick="showTab('login')">Log in</button>
 </div>
 <form id="signupForm">
-<div class="field"><label for="fullName">Your name</label><input id="fullName" autocomplete="name" placeholder="e.g. Chukwu Smith" required></div>
+<div class="field"><label for="fullName">Your name</label><input id="fullName" autocomplete="name" placeholder="Your name" required></div>
 <div class="field"><label for="gameUsername">Lagos Life username</label><input id="gameUsername" placeholder="@your_lagos_life_name" required><p class="hint">This is your Sim's name in Lagos Life.</p></div>
 <div class="field"><label for="siteUsername">PRIME VATAR username</label><input id="siteUsername" placeholder="Choose your website username" required><p class="hint">This is your separate username for PRIME VATAR.</p></div>
 <div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password (8+ characters)" required><p class="hint">Use a strong password that you do not share with anyone.</p></div>
@@ -80,9 +87,10 @@ a{color:#8dc4ff}
 </section>
 <section id="dashboard" class="hidden">
 <div class="dashcard"><h2>Welcome to PRIME VATAR</h2><p id="welcome"></p><a class="primary" style="display:block;text-align:center;text-decoration:none" href="https://vatarverse.com/" target="_blank" rel="noopener">ENTER GAME</a></div>
-<div class="dashcard"><h2>🎁 SUNDAY PRIME PROMO</h2><p>Every Sunday at 8:00 PM Nigeria time (WAT).</p><p><strong>The first 10 eligible players can receive 1 billion Lagos Life game cash each.</strong></p><p class="hint">A fresh code is created for each Sunday and expires after that Sunday's promotion.</p><input id="promoCode" placeholder="Enter Sunday's promo code"><button class="primary" id="claimPromo">CLAIM PROMO</button><p id="promoMessage" class="hint"></p></div>
+<div class="dashcard"><h2>🎁 PRIME SUNDAY PROMO</h2><p>Every Sunday at <strong>9:00 PM Nigeria time (WAT)</strong>.</p><p><strong>The first 10 eligible players can receive 1 billion Lagos Life game cash each.</strong></p><p class="hint">A fresh code is created for each Sunday. Each player can claim once. Claims require secure server-side verification.</p><input id="promoCode" placeholder="Enter Sunday's promo code"><button class="primary" id="claimPromo" type="button">CLAIM REWARD</button><p id="promoMessage" class="hint" role="status"></p></div>
+<div class="dashcard"><h2>🎁 PRIME VATAR REFER &amp; EARN</h2><p><strong>Reward: 10 million Lagos Life game cash</strong> for each successful referral.</p><p>To qualify, the invited player must register using your unique referral code or link, join the PRIME VATAR Official Community Group, and have their membership verified.</p><p class="hint">One genuine new player per reward. No self-referrals, duplicate accounts or fake referrals. Referrals remain pending until admin verification. Game cash only — no real-cash rewards.</p><p><strong>COMING SOON</strong> — referral links, verification and reward credits will be activated after secure server-side setup.</p></div>
 <div class="dashcard"><h2>PRIME VATAR SERVICES</h2><p>House Decoration · Apply for Decorator · Hire Decorators · PRIME SENDER</p><p>Buy Game Cash · Airtime · Mobile Data · PRIME SUPPORT</p><p>PRIME REWARDS · Notifications · Security Alerts · Transaction History</p><p>Sell Lagos Life Game Cash — <strong>Coming Soon</strong></p></div>
-<button class="primary secondary" id="logoutButton">Log out</button>
+<button class="primary secondary" id="logoutButton" type="button">Log out</button>
 </section>
 </main>
 <script type="module">
@@ -90,6 +98,7 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+
 const firebaseConfig={
 apiKey:"PASTE_YOUR_API_KEY",
 authDomain:"PASTE_YOUR_AUTH_DOMAIN",
@@ -98,14 +107,17 @@ storageBucket:"PASTE_YOUR_STORAGE_BUCKET",
 messagingSenderId:"PASTE_YOUR_MESSAGING_SENDER_ID",
 appId:"PASTE_YOUR_APP_ID"
 };
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const functions=getFunctions(app);
 const $=id=>document.getElementById(id);
+
 for(let d=1;d<=31;d++)$("birthDay").insertAdjacentHTML("beforeend",'<option value="'+d+'">'+d+'</option>');
 const thisYear=new Date().getFullYear();
 for(let y=thisYear;y>=1900;y--)$("birthYear").insertAdjacentHTML("beforeend",'<option value="'+y+'">'+y+'</option>');
+
 window.showTab=tab=>{
 $("signupForm").classList.toggle("hidden",tab!=="signup");
 $("loginForm").classList.toggle("hidden",tab!=="login");
@@ -113,8 +125,18 @@ $("signupTab").classList.toggle("active",tab==="signup");
 $("loginTab").classList.toggle("active",tab==="login");
 $("message").textContent="";
 };
+
+$("joinButton").addEventListener("click",()=>{
+$("cover").classList.add("hidden");
+$("brandHeader").classList.remove("hidden");
+$("authPanel").classList.remove("hidden");
+showTab("signup");
+$("authPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 $("signupForm").addEventListener("submit",async e=>{
-e.preventDefault();$("message").textContent="Creating your account...";
+e.preventDefault();
+$("message").textContent="Creating your account...";
 try{
 const email=$("signupEmail").value.trim().toLowerCase();
 const credential=await createUserWithEmailAndPassword(auth,email,$("signupPassword").value);
@@ -124,19 +146,77 @@ gameUsername:$("gameUsername").value.trim(),
 siteUsername:$("siteUsername").value.trim().toLowerCase(),
 email,
 dateOfBirth:$("birthYear").value+"-"+$("birthMonth").value+"-"+$("birthDay").value,
-policyAccepted:true,policyAcceptedAt:serverTimestamp(),createdAt:serverTimestamp()
+policyAccepted:true,
+policyAcceptedAt:serverTimestamp(),
+createdAt:serverTimestamp(),
+referralStatus:"not_started"
 });
 $("message").textContent="Account created successfully.";
 }catch(error){$("message").textContent=error.message;}
 });
+
 $("loginForm").addEventListener("submit",async e=>{
-e.preventDefault();$("message").textContent="Logging in...";
+e.preventDefault();
+$("message").textContent="Logging in...";
 try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}
 catch(error){$("message").textContent=error.message;}
 });
+
 $("forgotPassword").addEventListener("click",async e=>{
-e.preventDefault();const email=$("loginEmail").value.trim();
+e.preventDefault();
+const email=$("loginEmail").value.trim();
 if(!email){$("message").textContent="Enter your email address first.";return;}
+try{await sendPasswordResetEmail(auth,email);$("message").textContent="Password reset email sent. Check your inbox.";}
+catch(error){$("message").textContent=error.message;}
+});
+
+$("logoutButton").addEventListener("click",()=>signOut(auth));
+
+onAuthStateChanged(auth,async user=>{
+if(!user){
+$("cover").classList.remove("hidden");
+$("brandHeader").classList.add("hidden");
+$("authPanel").classList.add("hidden");
+$("dashboard").classList.add("hidden");
+return;
+}
+try{
+let profile=await getDoc(doc(db,"users",user.uid));
+if(!profile.exists()){
+await new Promise(resolve=>setTimeout(resolve,700));
+profile=await getDoc(doc(db,"users",user.uid));
+}
+if(!profile.exists())throw new Error("Your account profile could not be found. Please contact PRIME SUPPORT.");
+$("welcome").textContent="Hello, "+(profile.data().fullName||"player")+"!";
+$("cover").classList.add("hidden");
+$("brandHeader").classList.remove("hidden");
+$("authPanel").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+}catch(error){
+$("message").textContent=error.message;
+$("cover").classList.add("hidden");
+$("brandHeader").classList.remove("hidden");
+$("authPanel").classList.remove("hidden");
+$("dashboard").classList.add("hidden");
+}
+});
+
+$("claimPromo").addEventListener("click",async()=>{
+const code=$("promoCode").value.trim();
+if(!code){$("promoMessage").textContent="Enter the Sunday promo code.";return;}
+$("promoMessage").textContent="Checking promo code...";
+try{
+const claim=httpsCallable(functions,"claimSundayPromo");
+const result=await claim({code});
+$("promoMessage").textContent=result.data.message||"Claim recorded.";
+}catch(error){
+$("promoMessage").textContent="Promo claims are not active yet. Secure server setup is still required.";
+}
+});
+</script>
+</body>
+</html>
+).textContent="Enter your email address first.";return;}
 try{await sendPasswordResetEmail(auth,email);$("message").textContent="Password reset email sent. Check your inbox.";}
 catch(error){$("message").textContent=error.message;}
 });
