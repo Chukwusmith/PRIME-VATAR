@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d24">
+
+  <title>PRIME VATAR | Powered by Smith Prime Holdings</title>
+
+  <meta name="description" content="PRIME VATAR - House inspiration, decorators and real-world house planning.">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-logo">PV</div>
+      <div>
+        <h1>PRIME VATAR</h1>
+        <p>POWERED BY SMITH PRIME HOLDINGS</p>
+      </div>
+    </div>
+
+    <button id="menuButton" class="menu-button" type="button">
+      ☰
+    </button>
+  </header>
+
+  <main>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+      <p class="eyebrow">WELCOME TO A NEW WORLD OF DESIGN</p>
+
+      <h2>
+        Imagine It.<br>
+        Design It.<br>
+        <span>Make It PRIME.</span>
+      </h2>
+
+      <p class="welcome-description">
+        Discover beautiful house designs, get professional
+        decoration inspiration, hire decorators and explore
+        real-world residential house plans.
+      </p>
+
+      <div class="welcome-actions">
+        <button id="showRegister" type="button">
+          CREATE ACCOUNT
+        </button>
+
+        <button id="showLogin" type="button">
+          LOGIN
+        </button>
+      </div>
+    </section>
+
+    <!-- REGISTRATION SECTION -->
+    <section id="registration" class="account-section">
+      <h2>Create Your Account</h2>
+
+      <p>Join the PRIME VATAR community.</p>
+
+      <form id="registerForm">
+
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          type="text"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="websiteUsername">PRIME VATAR Username</label>
+        <input
+          id="websiteUsername"
+          type="text"
+          placeholder="Choose a username"
+          required
+        >
+
+        <label for="lagosUsername">
+          Lagos Life Username (if applicable)
+        </label>
+        <input
+          id="lagosUsername"
+          type="text"
+          placeholder="Enter your game username or N/A"
+        >
+
+        <label for="phone">Phone Number (Required)</label>
+        <input
+          id="phone"
+          type="tel"
+          placeholder="Enter your phone number"
+          autocomplete="tel"
+          required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="password">Create Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Create a secure password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          placeholder="Confirm your password"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit">CREATE ACCOUNT</button>
+
+      </form>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section id="login" class="account-section">
+      <h2>Welcome Back</h2>
+
+      <p>Login to your PRIME VATAR account.</p>
+
+      <form id="loginForm">
+
+        <label for="loginEmail">Email Address</label>
+        <input
+          id="loginEmail"
+          type="email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit">LOGIN</button>
+
+      </form>
+    </section>
+
+    <!-- DASHBOARD FOUNDATION -->
+    <section id="dashboard" hidden>
+
+      <h2>PRIME VATAR Dashboard</h2>
+
+      <p>Welcome to your personal dashboard.</p>
+
+      <div class="wallet-card">
+        <h3>REAL CASH</h3>
+        <p>Account balance</p>
+        <strong>₦0.00</strong>
+      </div>
+
+      <div class="wallet-card">
+        <h3>GAME CASH</h3>
+        <p>Not Connected</p>
+      </div>
+
+      <h3>Explore Our Services</h3>
+
+      <div class="services-grid">
+
+        <article>
+          <h4>PRIME HOUSE PLANS</h4>
+          <p>Explore real-world house plans and designs.</p>
+        </article>
+
+        <article>
+          <h4>HIRE DECORATORS</h4>
+          <p>Discover decoration services and professionals.</p>
+        </article>
+
+        <article>
+          <h4>PRIME SENDER</h4>
+          <p>Explore our planned money-sender service.</p>
+        </article>
+
+        <article>
+          <h4>REFER & EARN</h4>
+          <p>Earn eligible Lagos Life game-cash rewards.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <h3>PRIME VATAR</h3>
+    <p>POWERED BY SMITH PRIME HOLDINGS</p>
+    <p>Imagine More. Design Better. Live PRIME.</p>
+    <p>&copy; 2026 PRIME VATAR. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
