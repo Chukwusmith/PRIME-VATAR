@@ -31,7 +31,7 @@
 
   <main>
 
-    <!-- WELCOME SECTION -->
+    <!-- WELCOME -->
     <section class="welcome-section">
       <p class="eyebrow">WELCOME TO A NEW WORLD OF DESIGN</p>
 
@@ -58,117 +58,77 @@
       </div>
     </section>
 
-    <!-- REGISTRATION SECTION -->
+    <!-- REGISTRATION -->
     <section id="registration" class="account-section">
       <h2>Create Your Account</h2>
-
       <p>Join the PRIME VATAR community.</p>
 
       <form id="registerForm">
 
         <label for="fullName">Full Name</label>
-        <input
-          id="fullName"
-          type="text"
-          placeholder="Enter your full name"
-          autocomplete="name"
-          required
-        >
+        <input id="fullName" type="text"
+          placeholder="Enter your full name" required>
 
         <label for="websiteUsername">PRIME VATAR Username</label>
-        <input
-          id="websiteUsername"
-          type="text"
-          placeholder="Choose a username"
-          required
-        >
+        <input id="websiteUsername" type="text"
+          placeholder="Choose a username" required>
 
         <label for="lagosUsername">
           Lagos Life Username (if applicable)
         </label>
-        <input
-          id="lagosUsername"
-          type="text"
-          placeholder="Enter your game username or N/A"
-        >
+        <input id="lagosUsername" type="text"
+          placeholder="Enter your game username or N/A">
 
         <label for="phone">Phone Number (Required)</label>
-        <input
-          id="phone"
-          type="tel"
+        <input id="phone" type="tel"
           placeholder="Enter your phone number"
-          autocomplete="tel"
-          required
-        >
+          autocomplete="tel" required>
 
         <label for="email">Email Address</label>
-        <input
-          id="email"
-          type="email"
-          placeholder="Enter your email"
-          autocomplete="email"
-          required
-        >
+        <input id="email" type="email"
+          placeholder="Enter your email" required>
 
         <label for="password">Create Password</label>
-        <input
-          id="password"
-          type="password"
+        <input id="password" type="password"
           placeholder="Create a secure password"
-          autocomplete="new-password"
-          required
-          minlength="8"
-        >
+          minlength="8" required>
 
         <label for="confirmPassword">Confirm Password</label>
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm your password"
-          autocomplete="new-password"
-          required
-        >
+        <input id="confirmPassword" type="password"
+          placeholder="Confirm your password" required>
 
         <button type="submit">CREATE ACCOUNT</button>
-
       </form>
     </section>
 
-    <!-- LOGIN SECTION -->
+    <!-- LOGIN -->
     <section id="login" class="account-section">
       <h2>Welcome Back</h2>
-
       <p>Login to your PRIME VATAR account.</p>
 
       <form id="loginForm">
 
         <label for="loginEmail">Email Address</label>
-        <input
-          id="loginEmail"
-          type="email"
-          placeholder="Enter your email"
-          required
-        >
+        <input id="loginEmail" type="email"
+          placeholder="Enter your email" required>
 
         <label for="loginPassword">Password</label>
-        <input
-          id="loginPassword"
-          type="password"
-          placeholder="Enter your password"
-          required
-        >
+        <input id="loginPassword" type="password"
+          placeholder="Enter your password" required>
 
         <button type="submit">LOGIN</button>
-
       </form>
     </section>
 
-    <!-- DASHBOARD FOUNDATION -->
+    <!-- DASHBOARD -->
     <section id="dashboard" hidden>
 
       <h2>PRIME VATAR Dashboard</h2>
-
       <p>Welcome to your personal dashboard.</p>
+
+      <button id="logoutButton" type="button">
+        LOG OUT
+      </button>
 
       <div class="wallet-card">
         <h3>REAL CASH</h3>
@@ -206,7 +166,6 @@
         </article>
 
       </div>
-
     </section>
 
   </main>
